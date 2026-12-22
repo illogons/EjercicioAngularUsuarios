@@ -9,7 +9,7 @@ export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
     { path: 'home', component: Home },
     { path: 'usuario/:_id', component: User },
-    { path: 'user-form', component: UserForm },
+    { path: 'newuser', component: UserForm },
     {path:'updateuser/:_id', component: UserForm},
     { path: '**', component: Page404 }
 

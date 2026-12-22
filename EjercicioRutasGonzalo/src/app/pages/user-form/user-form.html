@@ -59,8 +59,9 @@
         </div>
 
         <div class="d-flex ms-auto gap-2">
-            <input type="submit" value="Guardar" class="btn btn-success mt-5" [disabled]="UserForm.invalid">
+            <input type="submit" [value]="isNew() ? 'Guardar' : 'Actualizar'" class="btn btn-success mt-5" [disabled]="UserForm.invalid">    
         </div>
+        
     </form>
 </section>
 

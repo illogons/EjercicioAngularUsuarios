@@ -6,6 +6,7 @@ import { UsuarioI } from '../../interfaces/usuario-i.interfaces';
 import { ServicioUsuario } from '../../services/servicio-usuario';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { first } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
 imports: [ReactiveFormsModule],
@@ -47,33 +48,34 @@ export class UserForm {
     }
     
     getDataForm() {
-        let user = this.UserForm.value as UsuarioI
-        if(this.isNew()){
-            user.id = -1
+    let user = this.UserForm.value as UsuarioI
+    if (this.isNew()) {
+        user.id = -1
 
-            this.usuarioService.insertUser(user).subscribe({
-                next: (response) => {
-                    console.log('Usuario insertado correctamente: ' + response._id)
-                    this.router.navigate(['/home'])
-                },
-                error: (err) => {
-                    console.log(err.message);
-                }
-            })
-        }else{
-            this.usuarioService.updateUser(user).subscribe({
-                next: (response) => {
-                    console.log('Usuario actualizado correctamente: ' + response._id)
-                    this.router.navigate(['/home'])
-                },
-                error: (err) => {
-                    console.log(err.message);
-                }
-            })
-
-        }
-        
-        this.UserForm.reset();
+        this.usuarioService.insertUser(user).subscribe({
+            next: (response) => {
+                console.log('Usuario insertado correctamente: ' + response._id)
+                Swal.fire({ title: 'Usuario creado', icon: 'success' })
+                this.router.navigate(['/home'])
+            },
+            error: (err) => {
+                console.log(err.message)
+                Swal.fire({ title: 'Error', text: 'No se ha podido crear', icon: 'error' })
+            }
+        })
+    } else {
+        this.usuarioService.updateUser(user).subscribe({
+            next: (response) => {
+                console.log('Usuario actualizado correctamente: ' + response._id)
+                Swal.fire({ title: 'Usuario actualizado', icon: 'success' })
+                this.router.navigate(['/home'])
+            },
+            error: (err) => {
+                console.log(err.message)
+                Swal.fire({ title: 'Error', text: 'No se ha podido actualizar', icon: 'error' })
+            }
+        })
+    }
     }
 
 

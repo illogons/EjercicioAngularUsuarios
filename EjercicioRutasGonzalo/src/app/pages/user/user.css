@@ -1,0 +1,6 @@
+/* La línea vertical solo tiene sentido cuando las dos columnas van una al lado de la otra */
+@media (min-width: 768px) {
+    .separador {
+        border-right: 1px solid #212529;
+    }
+}

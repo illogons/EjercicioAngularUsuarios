@@ -1,0 +1,66 @@
+<section class="container">
+    @if(isNew()){
+    <h1>Insertar Nuevo Usuario</h1>
+    }
+    @else{
+    <h1>Editar Usuario</h1>
+    }
+
+    <hr>
+
+    <form [formGroup]="UserForm"  (ngSubmit)="getDataForm()">
+        <div class="my-2">
+            <label for="title" class="form-label mt-lg-3">Nombre Principal</label>
+            <input type="text" class="form-control" name="title" id="title" placeholder="Introduce el Nombre de usuario"
+                formControlName="first_name">
+
+            @if(controlValidaciones('first_name','required')){
+                <p class="error">Campo requerido</p>
+            }
+
+        </div>
+
+        <div class="my-2">
+            <label for="creator" class="form-label mt-lg-3">Apellido Usuario</label>
+            <input type="text" class="form-control" name="creator" id="creator" placeholder="Introduce el Apellido"
+                formControlName="last_name">
+
+            @if(controlValidaciones('last_name','required')){
+                <p class="error">Campo requerido</p>
+            }            
+        </div>
+
+        <div class="my-2">
+            <label for="rating" class="form-label mt-lg-3">Email</label>
+            <input type="email" class="form-control" name="rating" id="rating" placeholder="Introduce el email"
+                formControlName="email">
+
+                @if(controlValidaciones('email','required')){
+                    <p class="error">Campo requerido</p>
+                } 
+
+                @if(controlValidaciones('email','email')){
+                    <p class="error">No tiene forma de email</p>
+                }                 
+        </div>
+
+        <div class="my-2">
+            <label for="image" class="form-label mt-lg-3">Imagen</label>
+            <input type="text" class="form-control" name="image" id="image" placeholder="Introduce el link de la imagen"
+                formControlName="image">
+
+            @if(controlValidaciones('image','required')){
+            <p class="error">Campo requerido</p>
+            }
+            @if(controlValidaciones('image','pattern')){
+            <p class="error">La imagen no tiene el formato correcto</p>
+            }
+
+        </div>
+
+        <div class="d-flex ms-auto gap-2">
+            <input type="submit" value="Guardar" class="btn btn-success mt-5" [disabled]="UserForm.invalid">
+        </div>
+    </form>
+</section>
+

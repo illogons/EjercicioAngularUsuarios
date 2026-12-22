@@ -1,0 +1,28 @@
+    <div class="card h-100 shadow-sm">
+        <div class="card-body p-3 d-flex flex-column">
+
+            <img [src]="miUsuario.image" alt="miUsuario.username" class="card-img-top rounded-circle" >
+            <p class="card-text text-center fs-4 p-3">{{miUsuario.username}} </p>
+
+            <div class= "d-flex justify-content-around mt-auto">
+                
+                    <button  class="btn btn-sm botones d-flex flex-column align-items-center px-1" (click)="verdetallesUsuario(miUsuario)">
+                        <img src="lupa.png" style="height: 25px; width: 25px;">
+                        <span>Detalles</span>
+                    </button>
+                
+                    <button class="btn btn-sm botones d-flex flex-column align-items-center px-1" (click)="actualizarUsuario(miUsuario)">
+                        <img src="recargar.png" style="height: 25px; width: 25px;">
+                        <span>Actualizar</span>
+                    </button>
+                
+                    <button class="btn btn-sm botones d-flex flex-column align-items-center px-1" (click)="eliminarUsuario(miUsuario)">
+                        <img src="eliminar.png" style="height: 25px; width: 25px;">
+                        <span>Eliminar</span>
+                    </button>
+            </div>  
+        </div>
+    </div>   
+
+
+

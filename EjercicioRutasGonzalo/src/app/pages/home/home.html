@@ -1,0 +1,38 @@
+<section class="container mb-5 ">
+
+    <div class="row">
+        @if(usuarios.isLoading()){
+            <h1>Cargando..</h1>
+        } @else if (usuarios.error()){
+            <div class="text-center">
+                <p>No se han podido cargar los usuarios</p>
+                <button  class="btn btn-secondary" (click)="usuarios.reload()">Reintentar</button>
+            </div>
+        }@else if (usuarios.hasValue()) {
+            @for(usuario of usuarios.value().results ; track usuario.id){
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <app-usuario-card [miUsuario]="usuario" (eliminado)="onEliminado($event)"></app-usuario-card>
+                </div>
+            }@empty {
+                <p>No hay Usuarios para mostrar</p>
+                }  
+
+            <nav>
+            <ul class="pagination justify-content-center">
+                <li class="page-item" [class.disabled]="pagina() === 1">
+                    <button class="page-link" (click)="pagina.set(pagina() - 1)">Anterior</button>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">Página {{ usuarios.value().page }} de {{ usuarios.value().total_pages }}</span>
+                </li>
+                <li class="page-item" [class.disabled]="pagina() === usuarios.value().total_pages">
+                    <button class="page-link" (click)="pagina.set(pagina() + 1)">Siguiente</button>
+                </li>
+            </ul>
+        </nav>
+
+        }
+
+    </div>
+
+</section>
